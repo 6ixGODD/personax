@@ -3,11 +3,11 @@ from __future__ import annotations
 import abc
 import typing as t
 
-from personax.resource.template import Template
+from personax.lib._utils import AsyncContextMixin
+from personax.lib.template import Template
 from personax.types.compat.message import Messages as CompatMessages
 from personax.types.context import Context
 from personax.types.message import Messages
-from personax.utils import AsyncContextMixin
 
 _Primitive: t.TypeAlias = str | int | float | bool | None
 _Mapping: t.TypeAlias = t.Mapping[str, _Primitive | t.Any]

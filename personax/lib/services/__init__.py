@@ -6,7 +6,7 @@ import httpx
 import pydantic as pyd
 import tenacity
 
-from personax.utils import AsyncContextMixin
+from personax.lib._utils import AsyncContextMixin
 
 RespT = t.TypeVar("RespT", bound=pyd.BaseModel)
 

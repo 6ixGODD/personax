@@ -6,8 +6,8 @@ import typing as t
 import jinja2 as j2
 
 from personax.exceptions import ResourceError
-from personax.resource import Resource
-from personax.resource import WatchedResource
+from personax.lib import Resource
+from personax.lib import WatchedResource
 
 logger = logging.getLogger("personax.resources.template")
 

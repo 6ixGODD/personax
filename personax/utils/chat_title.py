@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from personax.completion import CompletionSystem
-from personax.resource.template import Template
+from personax.lib.template import Template
 from personax.types.message import Message
 from personax.types.message import Messages
 

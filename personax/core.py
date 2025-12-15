@@ -4,15 +4,15 @@ import typing as t
 
 from personax.completion import CompletionSystem
 from personax.context import ContextCompose
+from personax.lib._utils import UNSET
+from personax.lib._utils import AsyncContextMixin
+from personax.lib._utils import Unset
+from personax.lib._utils import classproperty
 from personax.tools import BaseToolType
 from personax.types.completion import Completion
 from personax.types.completion_chunk import CompletionChunk
 from personax.types.message import Messages
 from personax.types.stream import AsyncStream
-from personax.utils import UNSET
-from personax.utils import AsyncContextMixin
-from personax.utils import Unset
-from personax.utils import classproperty
 
 
 def build_id(

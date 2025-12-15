@@ -12,6 +12,9 @@ import openai.types.chat.chat_completion_message_function_tool_call_param as fn_
 
 from personax.completion import CompletionSystem
 from personax.exceptions import ToolCallError
+from personax.lib._utils import UNSET
+from personax.lib._utils import Unset
+from personax.lib._utils import filter_kwargs
 from personax.tools import BaseToolType
 from personax.types.compat.message import Message
 from personax.types.compat.message import Messages
@@ -24,9 +27,6 @@ from personax.types.completion_chunk import CompletionChunk
 from personax.types.completion_chunk import CompletionChunkDelta
 from personax.types.stream import AsyncStream
 from personax.types.usage import Usage
-from personax.utils import UNSET
-from personax.utils import Unset
-from personax.utils import filter_kwargs
 
 logger = logging.getLogger("persomna.completion.openai")
 
@@ -43,7 +43,7 @@ def map_finish_reason(
         Standardized finish reason (tool_calls/function_call mapped to stop).
     """
     if reason and reason in ("stop", "length", "content_filter"):
-        return t.cast(t.Literal["stop", "length", "content_filter"], reason)
+        return reason
     return "stop"
 
 
@@ -339,7 +339,10 @@ class OpenAICompletion(CompletionSystem):
             created = int(time.time())
             message_list = self._build_msgs(msgs)
             tool_list = (
-                [t.cast(chat_t.ChatCompletionFunctionToolParam, tool.schema_dict) for tool in tools]
+                [
+                    t.cast(chat_t.ChatCompletionFunctionToolParam, t.cast(object, tool.schema_dict))
+                    for tool in tools
+                ]
                 if tools
                 else openai.omit
             )
@@ -541,7 +544,9 @@ class OpenAICompletion(CompletionSystem):
                 message_list = self._build_msgs(msg_list)
                 tool_list = (
                     [
-                        t.cast(chat_t.ChatCompletionFunctionToolParam, tool.schema_dict)
+                        t.cast(
+                            chat_t.ChatCompletionFunctionToolParam, t.cast(object, tool.schema_dict)
+                        )
                         for tool in tools
                     ]
                     if tools

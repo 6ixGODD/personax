@@ -4,7 +4,7 @@ import abc
 
 import typing_extensions as te
 
-from personax.resource.restful import RESTfulMixin
+from personax.lib.services import RESTfulMixin
 
 
 class WeatherInfo(te.TypedDict, total=False):
